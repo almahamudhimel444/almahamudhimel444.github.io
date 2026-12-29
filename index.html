@@ -195,6 +195,21 @@ section{padding:92px 0 8px}
 .slot-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
   transition:transform .35s ease}
 .slot:hover .slot-shot img{transform:scale(1.04)}
+.slot-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  margin:16px;border-radius:18px;aspect-ratio:16/10;text-decoration:none;color:#fff;text-align:center;
+  padding:18px;position:relative;overflow:hidden;border:1.5px solid var(--line)}
+.slot-visual::before{content:"";position:absolute;inset:auto -30px -52px auto;width:170px;height:170px;
+  border-radius:50%;background:rgba(255,255,255,.14)}
+.slot-visual::after{content:"";position:absolute;inset:-64px auto auto -34px;width:150px;height:150px;
+  border-radius:50%;border:22px solid rgba(255,255,255,.10)}
+.slot-visual.agro{background:linear-gradient(135deg,#123f27 0%,#177245 55%,#5da33a 100%)}
+.slot-visual.hrm{background:linear-gradient(135deg,#0d1326 0%,#1d3557 58%,#0d7a5f 100%)}
+.slot-visual .vicon{position:relative;z-index:1;width:64px;height:64px;border-radius:20px;
+  background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center}
+.slot-visual .vicon svg{width:34px;height:34px;display:block}
+.slot-visual b{position:relative;z-index:1;font-size:1.18rem;letter-spacing:-.01em;line-height:1.25}
+.slot-visual span{position:relative;z-index:1;font-size:.84rem;font-weight:700;opacity:.88}
 .slot-foot{padding:0 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .slot-head{display:flex;align-items:flex-start;gap:10px}
 .slot-foot .n{font-family:var(--mono);font-weight:700;color:var(--accent);font-size:.88rem;padding-top:2px}
@@ -553,14 +568,14 @@ footer{padding:44px 0 54px;color:var(--ink3);font-size:.9rem;font-weight:600}
 <!-- ================= WORK / WEBSITES ================= -->
 <section id="work"><div class="wrap">
   <div class="sec-head reveal"><span class="sec-num" data-en="03" data-bn="০৩">03</span>
-    <h2 data-en="Websites I have built." data-bn="আমার বানানো ওয়েবসাইট।">Websites I have built.</h2>
-    <p data-en="Each website has its own frame with a picture, a short description and a visit link. Saafi Food BD is first; the remaining frames are reserved for my other websites."
-       data-bn="প্রতিটি ওয়েবসাইটের নিজের ফ্রেমে ছবি, ছোট বিবরণ ও দেখার লিংক আছে। সাফি ফুড বিডি প্রথমে; বাকি ফ্রেমগুলো আমার অন্য ওয়েবসাইটের জন্য রাখা।">Each website has its own frame with a picture, a short description and a visit link. Saafi Food BD is first; the remaining frames are reserved for my other websites.</p>
+    <h2 data-en="Websites and software I have built." data-bn="আমার বানানো ওয়েবসাইট ও সফটওয়্যার।">Websites and software I have built.</h2>
+    <p data-en="Each project has its own frame with a picture, a short description and a visit link — Saafi Food BD first, then the Agro and HRM software, each with a live demo to open."
+       data-bn="প্রতিটি কাজের নিজের ফ্রেমে ছবি, ছোট বিবরণ ও দেখার লিংক আছে — প্রথমে সাফি ফুড বিডি, তারপর অ্যাগ্রো ও এইচআরএম সফটওয়্যার, প্রতিটির লাইভ ডেমো খুলে দেখা যাবে।">Each project has its own frame with a picture, a short description and a visit link — Saafi Food BD first, then the Agro and HRM software, each with a live demo to open.</p>
   </div>
   <div class="work-grid" id="workGrid"></div>
   <p class="work-note reveal"><span class="ic">🖼️</span>
-    <span data-en="More pictures coming — screenshots of my other websites will be added to the remaining frames. Tap any picture to see it full size."
-          data-bn="আরও ছবি আসছে — আমার অন্য ওয়েবসাইটের ছবি বাকি ফ্রেমগুলোতে যোগ করা হবে। পুরো ছবি দেখতে যেকোনো ছবিতে চাপ দিন।">More pictures coming — screenshots of my other websites will be added to the remaining frames. Tap any picture to see it full size.</span></p>
+    <span data-en="More pictures coming — screenshots of my other projects will be added to the remaining frames. Tap a picture to see it full size, or a software frame to open its live demo."
+          data-bn="আরও ছবি আসছে — আমার অন্য কাজের ছবি বাকি ফ্রেমগুলোতে যোগ করা হবে। পুরো ছবি দেখতে ছবিতে চাপ দিন, আর লাইভ ডেমো খুলতে সফটওয়্যারের ফ্রেমে চাপ দিন।">More pictures coming — screenshots of my other projects will be added to the remaining frames. Tap a picture to see it full size, or a software frame to open its live demo.</span></p>
 </div></section>
 
 <!-- ================= EXPERIENCE ================= -->
@@ -912,8 +927,26 @@ var PROJECTS = [
    desc:{en:"Live demo preview of an e-commerce website for oil, ghee, honey and organic food products, with categories, offers and online ordering.",
          bn:"তেল, ঘি, মধু ও অর্গানিক খাবার পণ্যের ই-কমার্স ওয়েবসাইটের লাইভ ডেমো প্রিভিউ — ক্যাটাগরি, অফার ও অনলাইন অর্ডারসহ।"},
    alt:{en:"Saafi Food BD e-commerce website — mustard oil, ghee, honey and organic products",
-        bn:"সাফি ফুড বিডি ই-কমার্স ওয়েবসাইট — সরিষার তেল, ঘি, মধু ও অর্গানিক পণ্য"}}
+        bn:"সাফি ফুড বিডি ই-কমার্স ওয়েবসাইট — সরিষার তেল, ঘি, মধু ও অর্গানিক পণ্য"}},
+  {visual:"agro",
+   url:"https://almahamudhimel444.github.io/agro-software-demo/",
+   title:{en:"Agro Software", bn:"অ্যাগ্রো সফটওয়্যার"},
+   cat:{en:"Farm Management Software · Live demo", bn:"খামার ব্যবস্থাপনা সফটওয়্যার · লাইভ ডেমো"},
+   desc:{en:"Farm and agriculture management software — farms, batches, inventory, accounts, sales, loans, machinery and reports in one place.",
+         bn:"খামার ও কৃষি ব্যবস্থাপনার সফটওয়্যার — খামার, ব্যাচ, মজুদ, হিসাব, বিক্রি, ঋণ, যন্ত্রপাতি ও প্রতিবেদন এক জায়গায়।"},
+   alt:{en:"Open the Agro Software live demo", bn:"অ্যাগ্রো সফটওয়্যারের লাইভ ডেমো খুলুন"}},
+  {visual:"hrm",
+   url:"https://almahamudhimel444.github.io/hrm-software-demo/",
+   title:{en:"HRM Software", bn:"এইচআরএম সফটওয়্যার"},
+   cat:{en:"Human Resource Software · Live demo", bn:"মানবসম্পদ ব্যবস্থাপনা সফটওয়্যার · লাইভ ডেমো"},
+   desc:{en:"Human resource management software — employees, attendance, leave, payroll, recruitment, performance and notices in one place.",
+         bn:"মানবসম্পদ ব্যবস্থাপনার সফটওয়্যার — কর্মী, হাজিরা, ছুটি, বেতন, নিয়োগ, কর্মদক্ষতা ও নোটিশ এক জায়গায়।"},
+   alt:{en:"Open the HRM Software live demo", bn:"এইচআরএম সফটওয়্যারের লাইভ ডেমো খুলুন"}}
 ];
+var VISUAL_ICONS = {
+  agro:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13C12 9 9 6 4.5 6c0 4.5 3 7 7.5 7Z"/><path d="M12 10c0-3.6 2.6-6 7-6 0 4-2.4 6.4-7 6Z"/></svg>',
+  hrm:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.2 15.2c2.2.2 3.8 1.6 4.3 4"/></svg>'
+};
 function localDigits(str){
   if (lang !== "bn") return str;
   var bn = "০১২৩৪৫৬৭৮৯";
@@ -932,11 +965,17 @@ function renderSlots(){
       var visit = proj.url
         ? '<a class="visit-btn" href="' + proj.url + '" target="_blank" rel="noopener">' + visitLabel + ' ↗</a>'
         : '<button class="visit-btn" type="button" disabled aria-disabled="true">' + notLiveLabel + '</button>';
+      var frame = proj.img
+        ? '<a class="slot-shot" href="' + proj.img + '" target="_blank" rel="noopener" aria-label="' + proj.alt[lang] + '">' +
+          '<img src="' + proj.img + '" alt="' + proj.alt[lang] + '" loading="lazy"></a>'
+        : '<a class="slot-visual ' + proj.visual + '" href="' + proj.url + '" target="_blank" rel="noopener" aria-label="' + proj.alt[lang] + '">' +
+          '<span class="vicon">' + VISUAL_ICONS[proj.visual] + '</span>' +
+          '<b>' + proj.title[lang] + '</b>' +
+          '<span>' + proj.cat[lang] + '</span></a>';
       slot.innerHTML =
         '<div class="slot-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>' +
         '<span class="url">' + (proj.url ? proj.url.replace(/^https?:\/\//,"") : proj.title[lang]) + '</span></div>' +
-        '<a class="slot-shot" href="' + proj.img + '" target="_blank" rel="noopener" aria-label="' + proj.alt[lang] + '">' +
-        '<img src="' + proj.img + '" alt="' + proj.alt[lang] + '" loading="lazy"></a>' +
+        frame +
         '<div class="slot-foot"><div class="slot-head"><span class="n">' + num + '</span>' +
         '<div><h3>' + proj.title[lang] + '</h3>' +
         '<span class="cat">' + proj.cat[lang] + '</span></div></div>' +
